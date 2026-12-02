@@ -9,7 +9,8 @@ import { dirname } from "node:path";
 const LINE =
   "Cilantro tastes like soap because your genes are unfinished, and the rest of us are seasoning while you are suffering.";
 
-const OUTPUT_PATH = "/output/entry.txt";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const OUTPUT_PATH = outDir.endsWith("/") ? outDir + "entry.txt" : outDir + "/entry.txt";
 const MAX_CHARS = 180; // the gate accepts 1..180 characters
 const MAX_WORDS = 25; // the judge brief caps the opinion at about 25 words
 
